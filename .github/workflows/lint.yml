@@ -26,6 +26,16 @@ jobs:
       - name: Lint YAML Files
         uses: craigsloggett/lint-yaml@6cd5f544a69c1d23123491deedb56e845a756307 # v1.2.0
 
+  vale:
+    name: Prose
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Lint Prose
+        uses: craigsloggett/lint-prose@257e0ce367b720d11461a920f3b1142aa2c570b7 # v0.2.3
+
   shellcheck:
     name: Shell
     runs-on: ubuntu-24.04

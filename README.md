@@ -71,17 +71,17 @@ The following steps can be used as a guide when onboarding a new repository.
 3. Update `backend.tf` to use your HCP Terraform organization.
 4. Run `terraform init` to create the backend workspace and project.
 5. Manually generate a team API token for the "owners" team.
-6. Manually create a variable set for the purpose of authenticating the TFE provider.
+6. Manually create a variable set to authenticate the TFE provider.
 7. Populate the variable set with the `TFE_TOKEN` environment variable, using the API token as the (sensitive) value.
 8. Assign the variable set to the backend workspace (or project).
 
 #### VCS Integration with GitHub
 
-In order to scope the list of repositories shown to users when creating a VCS backed workspace,
-it is necessary to either create and install an OAuth App in your GitHub organization or use a
-fine-grained personal access token attached to a service account. Using a service account is
-not strictly required but is recommended in order to ensure _only_ repositories for an
-organization are listed -- and not those belonging to a user.
+To scope the list of repositories shown to users when creating a VCS backed workspace,
+either create and install an OAuth App in your GitHub organization or use a
+fine-grained personal access token attached to a service account. A service account is
+optional. It is recommended because it limits the list to the repositories of the
+organization and leaves out those belonging to a user.
 
 This steers away from the standard advice of using the pre-installed GitHub App that comes with
 HCP Terraform. The reason for this is because of the lack of control for the user experience
@@ -91,9 +91,9 @@ The following sections outline what is needed to setup an OAuth App in your GitH
 
 ##### Creating a GitHub Service Account
 
-Create a GitHub service account by navigating to https://github.com/signup and creating a new
+Create a GitHub service account by going to https://github.com/signup and creating a new
 user with a unique email and username. This user is like any other human user, but will be
-configured with a private profile and own no repositories.
+configured with a private profile and without repositories of its own.
 
 When providing permissions for anything accessing the GitHub organization, the following are
 required for HCP Terraform's VCS Provider:
@@ -110,7 +110,7 @@ with HCP Terraform.
 
 ##### Create an OAuth App in the GitHub Organization
 
-Navigate to GitHub organization settings -> Developer settings -> OAuth Apps to create a new
+Go to GitHub organization settings -> Developer settings -> OAuth Apps to create a new
 OAuth App for the _organization_ (not an individual user).
 
 The Application name, Homepage URL, and Authorization callback URL fields will be populated
@@ -122,7 +122,7 @@ as a user with access to add a VCS Provider.
 
 ###### Add a VCS Provider
 
-Navigate to HCP Terraform organization settings -> Version Control -> Providers to Add a VCS provider.
+Go to HCP Terraform organization settings -> Version Control -> Providers to Add a VCS provider.
 Select GitHub -> GitHub.com (Custom) to display the information needed to populate the OAuth application
 registration form.
 
@@ -136,6 +136,6 @@ Finally, in the OAuth App, Generate a new client secret, and copy the secret int
 window in HCP Terraform.
 
 Click Connect and continue to begin the authorization workflow between HCP Terraform and GitHub. At this
-point it is important to be logged into GitHub using your _service account_ created earlier, not your
-user account. It is important to note that the email used for the GitHub _service account_ does not need
+point, log into GitHub with the _service account_ created earlier. Do not use your user account.
+The email used for the GitHub _service account_ does not need
 to be a member of the HCP Terraform organization.
